@@ -64,12 +64,8 @@ def _is_positive_int(value: object) -> bool:
     return type(value) is int and value > 0
 
 
-def add_record(records: list[dict], draft: dict, record_id: int) -> dict:
-    """Добавляет проверенную запись с номером, присвоенным главным циклом."""
-    # Предусловия вызова. Поля уже проверены на границе консоли.
-    assert isinstance(records, list), "Журнал должен быть списком."
-    assert isinstance(draft, dict), "Черновик должен быть словарём."
-    assert _is_positive_int(record_id), "Нужен положительный ID."
+def _assert_draft_fields(draft: dict) -> None:
+    """Проверяет поля подготовленной операции в отладочном режиме."""
     assert type(draft.get("date")) is date, "Нужна календарная дата."
     amount = draft.get("amount_kopecks")
     assert _is_positive_int(amount), "Нужны положительные копейки."
@@ -77,6 +73,16 @@ def add_record(records: list[dict], draft: dict, record_id: int) -> dict:
     assert isinstance(kind, str) and kind in CATEGORIES, "Неверный вид."
     assert draft.get("category") in CATEGORIES[kind], "Неверная категория."
     assert isinstance(draft.get("note"), str), "Описание должно быть строкой."
+
+
+def add_record(records: list[dict], draft: dict, record_id: int) -> dict:
+    """Добавляет проверенную запись с номером, присвоенным главным циклом."""
+    # Предусловия вызова. Поля уже проверены на границе консоли.
+    assert isinstance(records, list), "Журнал должен быть списком."
+    assert isinstance(draft, dict), "Черновик должен быть словарём."
+    assert _is_positive_int(record_id), "Нужен положительный ID."
+    if __debug__:
+        _assert_draft_fields(draft)
 
     size_before = len(records)
     record = {**draft, "id": record_id}
