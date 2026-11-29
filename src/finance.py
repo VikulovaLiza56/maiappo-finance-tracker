@@ -59,15 +59,20 @@ def format_amount(amount: int) -> str:
     return f"{sign}{rubles}.{kopecks:02d} руб."
 
 
+def _is_positive_int(value: object) -> bool:
+    """Принимает положительное целое, исключая логические значения."""
+    return type(value) is int and value > 0
+
+
 def add_record(records: list[dict], draft: dict, record_id: int) -> dict:
     """Добавляет проверенную запись с номером, присвоенным главным циклом."""
     # Предусловия вызова. Поля уже проверены на границе консоли.
     assert isinstance(records, list), "Журнал должен быть списком."
     assert isinstance(draft, dict), "Черновик должен быть словарём."
-    assert type(record_id) is int and record_id > 0, "Нужен положительный ID."
+    assert _is_positive_int(record_id), "Нужен положительный ID."
     assert type(draft.get("date")) is date, "Нужна календарная дата."
     amount = draft.get("amount_kopecks")
-    assert type(amount) is int and amount > 0, "Нужны положительные копейки."
+    assert _is_positive_int(amount), "Нужны положительные копейки."
     kind = draft.get("kind")
     assert isinstance(kind, str) and kind in CATEGORIES, "Неверный вид."
     assert draft.get("category") in CATEGORIES[kind], "Неверная категория."
@@ -165,7 +170,7 @@ def summarize_records(records: list[dict]) -> dict:
     for record in records:
         amount = record["amount_kopecks"]
         kind = record["kind"]
-        assert type(amount) is int and amount > 0, "Нужны положительные копейки."
+        assert _is_positive_int(amount), "Нужны положительные копейки."
         assert isinstance(kind, str) and kind in CATEGORIES, (
             "В расчёте встретился неизвестный вид."
         )
