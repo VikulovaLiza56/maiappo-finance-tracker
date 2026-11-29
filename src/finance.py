@@ -3,6 +3,8 @@
 import re
 from datetime import date
 
+from .contracts_compat import contract
+
 CATEGORIES = {
     "доход": ("Зарплата", "Подработка", "Прочий доход"),
     "расход": ("Продукты", "Транспорт", "Дом", "Прочий расход"),
@@ -33,6 +35,8 @@ def parse_amount(raw: str) -> int:
     return amount
 
 
+# Контракт принимает целые копейки, включая отрицательный баланс.
+@contract(amount="int", returns="str")
 def format_amount(amount: int) -> str:
     """Форматирует копейки как рубли, сохраняя знак и два знака дроби."""
     sign = "-" if amount < 0 else ""
@@ -42,8 +46,25 @@ def format_amount(amount: int) -> str:
 
 def add_record(records: list[dict], draft: dict, record_id: int) -> dict:
     """Добавляет проверенную запись с номером, присвоенным главным циклом."""
+    # Предусловия вызова. Поля уже проверены на границе консоли.
+    assert isinstance(records, list), "Журнал должен быть списком."
+    assert isinstance(draft, dict), "Черновик должен быть словарём."
+    assert type(record_id) is int and record_id > 0, "Нужен положительный ID."
+    assert type(draft.get("date")) is date, "Нужна календарная дата."
+    amount = draft.get("amount_kopecks")
+    assert type(amount) is int and amount > 0, "Нужны положительные копейки."
+    kind = draft.get("kind")
+    assert isinstance(kind, str) and kind in CATEGORIES, "Неверный вид."
+    assert draft.get("category") in CATEGORIES[kind], "Неверная категория."
+    assert isinstance(draft.get("note"), str), "Описание должно быть строкой."
+
+    size_before = len(records)
     record = {**draft, "id": record_id}
     records.append(record)
+    # Постусловие гарантирует добавление именно возвращённой записи.
+    assert len(records) == size_before + 1 and records[-1] is record, (
+        "Журнал должен пополниться новой записью."
+    )
     return record
 
 
@@ -60,37 +81,63 @@ def validate_index(index: int, records: list[dict]) -> bool:
     return 0 <= index < len(records)
 
 
+# Пустой журнал допустим. Наличие позиции проверяется внутри функции.
+@contract(records="list(dict)", index="int,>=0", returns="dict")
 def delete_record(records: list[dict], index: int) -> dict:
     """Удаляет запись по проверенной позиции и возвращает её."""
     if not validate_index(index, records):
         raise ValueError("Позиция записи вне диапазона.")
-    return records.pop(index)
+    size_before = len(records)
+    removed = records.pop(index)
+    assert len(records) == size_before - 1, "Должна исчезнуть одна запись."
+    return removed
 
 
 def select_period(records: list[dict], start: date, end: date) -> list[dict]:
     """Отбирает записи, включая обе границы указанного периода."""
+    # Предусловия описывают типы для вызова из программы.
+    assert isinstance(records, list), "Журнал должен быть списком."
+    assert type(start) is date and type(end) is date, (
+        "Границы должны быть календарными датами."
+    )
+    # Порядок дат проверяется и при запуске с -O.
     if start > end:
         raise ValueError("Конец периода должен быть не раньше начала.")
     selected = []
     for record in records:
         if start <= record["date"] <= end:
             selected.append(record)
+    # Любая возвращённая запись должна попадать в заданные границы.
+    assert all(start <= row["date"] <= end for row in selected), (
+        "В сводку попала запись за пределами периода."
+    )
     return selected
 
 
 def summarize_records(records: list[dict]) -> dict:
     """Считает доходы, расходы, баланс и расходы по категориям."""
+    assert isinstance(records, list), "Для расчёта нужен список операций."
     income = 0
     expense = 0
     by_category = {}
     for record in records:
         amount = record["amount_kopecks"]
-        if record["kind"] == "доход":
+        kind = record["kind"]
+        assert type(amount) is int and amount > 0, "Нужны положительные копейки."
+        assert isinstance(kind, str) and kind in CATEGORIES, (
+            "В расчёте встретился неизвестный вид."
+        )
+        if kind == "доход":
             income += amount
         else:
             expense += amount
             category = record["category"]
             by_category[category] = by_category.get(category, 0) + amount
+    # Постусловия сверяют итог с промежуточными накопителями.
+    assert income >= 0 and expense >= 0, "Итоговые обороты неотрицательны."
+    assert sum(by_category.values()) == expense, (
+        "По категориям должна получиться полная сумма расходов."
+    )
     return {
         "income": income,
         "expense": expense,
