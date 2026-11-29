@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="v-model" name="V-модель трекера">
+    <mxGraphModel dx="1400" dy="574" grid="0" page="1" pageScale="1" pageWidth="1400" pageHeight="574" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="L-heading" value="Проектирование" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;text;fontSize=25;fontColor=#16516c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="41" y="12" width="348" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="R-heading" value="Проверка реализации" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;text;fontSize=25;fontColor=#366653;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1011" y="12" width="348" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" value="Анализ требований" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#16516c;fillColor=#edf6fa;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="37.0" y="68.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="R1" value="Приёмочные тесты" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#366653;fillColor=#edf6ef;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="1007.0" y="68.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" value="План приёмки" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#466176;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 3;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;" source="L1" target="R1" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" value="Системное проектирование" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#16516c;fillColor=#edf6fa;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="98.0" y="168.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="R2" value="Системные тесты" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#366653;fillColor=#edf6ef;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="946.0" y="168.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" value="План системных тестов" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#466176;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 3;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;" source="L2" target="R2" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" value="Архитектурное проектирование" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#16516c;fillColor=#edf6fa;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="159.0" y="268.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="R3" value="Интеграционные тесты" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#366653;fillColor=#edf6ef;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="885.0" y="268.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" value="План интеграционных тестов" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#466176;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 3;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;" source="L3" target="R3" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" value="Модульное проектирование" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#16516c;fillColor=#edf6fa;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="220.0" y="368.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="R4" value="Модульные тесты" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#366653;fillColor=#edf6ef;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="824.0" y="368.5" width="356" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" value="План модульных тестов" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#466176;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 3;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;" source="L4" target="R4" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Code" value="Реализация" style="html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;strokeWidth=1.5;strokeColor=#16516c;fillColor=#f8f6ed;fontSize=20;fontStyle=1;fontColor=#162d45;" vertex="1" parent="1">
+          <mxGeometry x="588.0" y="473.5" width="224" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="LA1" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#16516c;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" source="L1" target="L2" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RA1" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#366653;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" source="R2" target="R1" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LA2" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#16516c;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" source="L2" target="L3" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RA2" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#366653;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" source="R3" target="R2" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LA3" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#16516c;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" source="L3" target="L4" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RA3" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#366653;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" source="R4" target="R3" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LA4" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#16516c;endArrow=block;endSize=7;endFill=1;exitX=0.72;exitY=1;exitPerimeter=0;entryX=0.15;entryY=0;entryPerimeter=0;" source="L4" target="Code" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RA4" value="" style="noEdgeStyle=1;html=1;strokeWidth=2;strokeColor=#366653;endArrow=block;endSize=7;endFill=1;exitX=0.85;exitY=0;exitPerimeter=0;entryX=0.28;entryY=1;entryPerimeter=0;" source="Code" target="R4" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
