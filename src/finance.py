@@ -185,3 +185,12 @@ def summarize_records(records: list[dict]) -> dict:
         "balance": income - expense,
         "by_category": by_category,
     }
+
+
+def calc_discount(price_kopecks: int, percent: int) -> int:
+    """Возвращает сумму к оплате после скидки в целых копейках."""
+    if type(price_kopecks) is not int or price_kopecks < 0:
+        raise ValueError("Цена должна быть неотрицательным целым числом.")
+    if type(percent) is not int or not 0 <= percent <= 100:
+        raise ValueError("Скидка должна быть целым числом от 0 до 100.")
+    return (price_kopecks * (100 - percent) + 50) // 100
