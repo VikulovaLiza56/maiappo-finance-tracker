@@ -114,3 +114,33 @@ class FinanceTests(unittest.TestCase):
         with self.assertRaises(ContractNotRespected):
             finance.delete_record(self.records, -1)
         self.assertEqual(self.records, [self.income, self.expense])
+
+    def test_discount_calculates_payable_kopecks(self):
+        calculate = finance.calc_discount
+        cases = (
+            (120010, 10, 108009),
+            (550, 0, 550),
+            (550, 100, 0),
+            (0, 20, 0),
+            (101, 50, 51),
+            (101, 25, 76),
+        )
+        for price, percent, expected in cases:
+            with self.subTest(price=price, percent=percent):
+                self.assertEqual(calculate(price, percent), expected)
+
+    def test_discount_rejects_invalid_amount_or_percent(self):
+        calculate = finance.calc_discount
+        cases = (
+            (-1, 10, "неотрицательным целым числом"),
+            (True, 10, "неотрицательным целым числом"),
+            (12.5, 10, "неотрицательным целым числом"),
+            (100, -1, "от 0 до 100"),
+            (100, 101, "от 0 до 100"),
+            (100, 10.5, "от 0 до 100"),
+            (100, False, "от 0 до 100"),
+        )
+        for price, percent, message in cases:
+            with self.subTest(price=price, percent=percent):
+                with self.assertRaisesRegex(ValueError, message):
+                    calculate(price, percent)
