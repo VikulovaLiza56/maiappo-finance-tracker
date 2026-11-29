@@ -6,6 +6,7 @@ MENU = """
 1. Добавить операцию
 2. Удалить операцию
 3. Показать журнал
+4. Сводка за период
 5. Справка
 0. Выход
 """
@@ -88,7 +89,31 @@ def show_help() -> None:
     print("Даты вводятся в формате ГГГГ-ММ-ДД.")
     print("Суммы вводятся в рублях с точкой или запятой.")
     print("Для удаления укажите номер, который виден в журнале.")
+    print("В сводку включаются обе даты периода.")
     print("Журнал хранится до выхода из программы.")
+
+
+def show_summary(records: list[dict]) -> None:
+    """Отбирает операции и печатает сводку за выбранный период."""
+    start = read_value("Начало периода (ГГГГ-ММ-ДД) > ", finance.parse_date)
+    end = read_value("Конец периода (ГГГГ-ММ-ДД) > ", finance.parse_date)
+    try:
+        selected = finance.select_period(records, start, end)
+    except ValueError as error:
+        print(f"Ошибка. {error}")
+        return
+
+    summary = finance.summarize_records(selected)
+    print(f"Период с {start} по {end}")
+    print(f"Доходы {finance.format_amount(summary['income'])}")
+    print(f"Расходы {finance.format_amount(summary['expense'])}")
+    print(f"Баланс {finance.format_amount(summary['balance'])}")
+    if not summary["by_category"]:
+        print("Расходов по категориям нет.")
+        return
+    print("Расходы по категориям")
+    for category, amount in sorted(summary["by_category"].items()):
+        print(f"  {category} | {finance.format_amount(amount)}")
 
 
 def main() -> None:
@@ -111,6 +136,8 @@ def main() -> None:
                     delete_by_id(records)
                 case "3":
                     show_records(records)
+                case "4":
+                    show_summary(records)
                 case "5":
                     show_help()
                 case "0" | "q":

@@ -65,3 +65,35 @@ def delete_record(records: list[dict], index: int) -> dict:
     if not validate_index(index, records):
         raise ValueError("Позиция записи вне диапазона.")
     return records.pop(index)
+
+
+def select_period(records: list[dict], start: date, end: date) -> list[dict]:
+    """Отбирает записи, включая обе границы указанного периода."""
+    if start > end:
+        raise ValueError("Конец периода должен быть не раньше начала.")
+    selected = []
+    for record in records:
+        if start <= record["date"] <= end:
+            selected.append(record)
+    return selected
+
+
+def summarize_records(records: list[dict]) -> dict:
+    """Считает доходы, расходы, баланс и расходы по категориям."""
+    income = 0
+    expense = 0
+    by_category = {}
+    for record in records:
+        amount = record["amount_kopecks"]
+        if record["kind"] == "доход":
+            income += amount
+        else:
+            expense += amount
+            category = record["category"]
+            by_category[category] = by_category.get(category, 0) + amount
+    return {
+        "income": income,
+        "expense": expense,
+        "balance": income - expense,
+        "by_category": by_category,
+    }
