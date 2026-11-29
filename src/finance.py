@@ -3,7 +3,7 @@
 import re
 from datetime import date
 
-from .contracts_compat import contract
+from src.contracts_compat import contract
 
 CATEGORIES = {
     "доход": ("Зарплата", "Подработка", "Прочий доход"),
@@ -25,7 +25,21 @@ def parse_date(raw: str) -> date:
 
 
 def parse_amount(raw: str) -> int:
-    """Преобразует положительную сумму в рублях в целое число копеек."""
+    """Преобразует положительную сумму в рублях в целое число копеек.
+
+    >>> parse_amount("1200,10")
+    120010
+    >>> parse_amount("0.01")
+    1
+    >>> parse_amount("0")
+    Traceback (most recent call last):
+        ...
+    ValueError: Сумма должна быть больше нуля.
+    >>> parse_amount("-1")
+    Traceback (most recent call last):
+        ...
+    ValueError: Введите сумму в рублях с точностью до двух знаков.
+    """
     if not AMOUNT_PATTERN.fullmatch(raw):
         raise ValueError("Введите сумму в рублях с точностью до двух знаков.")
     rubles, _, fraction = raw.replace(",", ".").partition(".")
@@ -94,7 +108,21 @@ def delete_record(records: list[dict], index: int) -> dict:
 
 
 def select_period(records: list[dict], start: date, end: date) -> list[dict]:
-    """Отбирает записи, включая обе границы указанного периода."""
+    """Отбирает записи, включая обе границы указанного периода.
+
+    >>> select_period([], date(2026, 9, 1), date(2026, 9, 30))
+    []
+    >>> select_period([{"date": date(2026, 9, 30)}],
+    ...               date(2026, 9, 1), date(2026, 9, 30))
+    [{'date': datetime.date(2026, 9, 30)}]
+    >>> select_period([{"date": date(2026, 10, 1)}],
+    ...               date(2026, 9, 1), date(2026, 9, 30))
+    []
+    >>> select_period([], date(2026, 9, 30), date(2026, 9, 1))
+    Traceback (most recent call last):
+        ...
+    ValueError: Конец периода должен быть не раньше начала.
+    """
     # Предусловия описывают типы для вызова из программы.
     assert isinstance(records, list), "Журнал должен быть списком."
     assert type(start) is date and type(end) is date, (
@@ -115,7 +143,20 @@ def select_period(records: list[dict], start: date, end: date) -> list[dict]:
 
 
 def summarize_records(records: list[dict]) -> dict:
-    """Считает доходы, расходы, баланс и расходы по категориям."""
+    """Считает доходы, расходы, баланс и расходы по категориям.
+
+    >>> summarize_records([])["balance"]
+    0
+    >>> summarize_records([{"kind": "доход",
+    ...                     "amount_kopecks": 500}])["income"]
+    500
+    >>> summarize_records([{"kind": "расход", "amount_kopecks": 125,
+    ...                     "category": "Продукты"}])["balance"]
+    -125
+    >>> summarize_records([{"kind": "расход", "amount_kopecks": 200,
+    ...                     "category": "Дом"}])["by_category"]
+    {'Дом': 200}
+    """
     assert isinstance(records, list), "Для расчёта нужен список операций."
     income = 0
     expense = 0
