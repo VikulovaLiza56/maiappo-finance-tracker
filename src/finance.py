@@ -10,6 +10,7 @@ CATEGORIES = {
     "расход": ("Продукты", "Транспорт", "Дом", "Прочий расход"),
 }
 KOPECKS_PER_RUBLE = 100
+FULL_PERCENT = 100
 AMOUNT_PATTERN = re.compile(r"[0-9]+(?:[.,][0-9]{1,2})?")
 
 
@@ -191,6 +192,10 @@ def calc_discount(price_kopecks: int, percent: int) -> int:
     """Возвращает сумму к оплате после скидки в целых копейках."""
     if type(price_kopecks) is not int or price_kopecks < 0:
         raise ValueError("Цена должна быть неотрицательным целым числом.")
-    if type(percent) is not int or not 0 <= percent <= 100:
+    if type(percent) is not int or not 0 <= percent <= FULL_PERCENT:
         raise ValueError("Скидка должна быть целым числом от 0 до 100.")
-    return (price_kopecks * (100 - percent) + 50) // 100
+    payable_percent = FULL_PERCENT - percent
+    scaled_total = price_kopecks * payable_percent
+    # Полкопейки добавляется в той же шкале, что и числитель.
+    rounding_offset = FULL_PERCENT // 2
+    return (scaled_total + rounding_offset) // FULL_PERCENT
