@@ -1,0 +1,103 @@
+Python 3.11.1
+Radon 6.0.1
+
+$ radon raw src/ -s
+src/finance.py
+    LOC: 212
+    LLOC: 119
+    SLOC: 121
+    Comments: 9
+    Single comments: 19
+    Multi: 41
+    Blank: 31
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 7%
+        (C + M % L): 24%
+src/__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src/main.py
+    LOC: 153
+    LLOC: 113
+    SLOC: 120
+    Comments: 0
+    Single comments: 10
+    Multi: 0
+    Blank: 23
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src/contracts_compat.py
+    LOC: 34
+    LLOC: 22
+    SLOC: 24
+    Comments: 0
+    Single comments: 2
+    Multi: 0
+    Blank: 8
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 400
+    LLOC: 255
+    SLOC: 265
+    Comments: 9
+    Single comments: 32
+    Multi: 41
+    Blank: 62
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 3%
+        (C + M % L): 12%
+
+$ radon cc src/ -s -a
+src/finance.py
+    F 157:0 summarize_records - B (8)
+    F 122:0 select_period - B (7)
+    F 67:0 _assert_draft_fields - B (6)
+    F 78:0 add_record - B (6)
+    F 202:0 calc_discount - A (5)
+    F 17:0 parse_date - A (3)
+    F 28:0 parse_amount - A (3)
+    F 97:0 find_record_index - A (3)
+    F 112:0 delete_record - A (3)
+    F 55:0 format_amount - A (2)
+    F 62:0 _is_positive_int - A (2)
+    F 105:0 validate_index - A (1)
+src/main.py
+    F 119:0 main - B (9)
+    F 33:0 choose_option - A (4)
+    F 72:0 show_records - A (4)
+    F 96:0 show_summary - A (4)
+    F 15:0 safe_input_int - A (3)
+    F 24:0 read_value - A (3)
+    F 61:0 delete_by_id - A (2)
+    F 45:0 prepare_record - A (1)
+    F 87:0 show_help - A (1)
+src/contracts_compat.py
+    F 16:0 _load_contracts - A (4)
+
+22 blocks (classes, functions, methods) analyzed.
+Average complexity: A (3.8181818181818183)
+
+$ radon cc src/ -s -n C
+(функций ранга C или ниже нет)
+
+$ radon mi src/ -s
+src/finance.py - A (56.84)
+src/__init__.py - A (100.00)
+src/main.py - A (37.87)
+src/contracts_compat.py - A (64.56)
