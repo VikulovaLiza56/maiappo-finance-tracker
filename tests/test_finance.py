@@ -141,6 +141,8 @@ class FinanceTests(unittest.TestCase):
             (100, False, "от 0 до 100"),
         )
         for price, percent, message in cases:
-            with self.subTest(price=price, percent=percent):
-                with self.assertRaisesRegex(ValueError, message):
-                    calculate(price, percent)
+            with (
+                self.subTest(price=price, percent=percent),
+                self.assertRaisesRegex(ValueError, message),
+            ):
+                calculate(price, percent)
